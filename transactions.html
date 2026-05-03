@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transactions — Expense Manager Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <a href="index.html" class="nav-brand">💰 Expense Manager</a>
+    <ul class="nav-links">
+        <li><a href="index.html"        class="nav-link">🏠 Home</a></li>
+        <li><a href="transactions.html" class="nav-link active">📋 Transactions</a></li>
+        <li><a href="insights.html"     class="nav-link">📊 Insights</a></li>
+        <li><a href="budget.html"       class="nav-link">💼 Budget</a></li>
+        <li><a href="calendar.html"     class="nav-link">📅 Calendar</a></li>
+        <li><a href="signup.html"       class="nav-link">🔐 Sign Up</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div style="text-align:center;"><span class="page-badge">Transactions</span></div>
+    <h1>📋 Transaction History</h1>
+    <p class="section-sub">All your income and expense records</p>
+
+    <!-- Summary Strip -->
+    <div class="summary">
+        <div class="box income">
+            <h3>💚 Income</h3>
+            <p>₹5,000</p>
+        </div>
+        <div class="box expense">
+            <h3>❤️ Expense</h3>
+            <p>₹1,700</p>
+        </div>
+        <div class="box balance">
+            <h3>💙 Balance</h3>
+            <p>₹3,300</p>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Add Transaction Form -->
+    <h2>➕ Add New Transaction</h2>
+    <input type="text"   placeholder="Description (e.g. Electricity Bill)">
+    <input type="number" placeholder="Amount (₹)">
+    <input type="text"   placeholder="Category (e.g. Food, Health, Shopping)">
+    <input type="text"   placeholder="Date (e.g. 30 March 2026)">
+    <button>➕ Add Transaction</button>
+
+    <hr class="divider">
+
+    <!-- All Transactions List -->
+    <h2>🧾 All Transactions</h2>
+    <p class="section-sub">Scroll to view all entries</p>
+
+    <!-- ✅ NEW BUTTON -->
+    <button id="downloadPDF" style="margin-bottom:10px; background:rgba(0,255,204,0.15); border:1px solid #00ffcc; color:#00ffcc; padding:10px; border-radius:10px; cursor:pointer;">
+        📄 Download Transactions PDF
+    </button>
+
+    <ul class="tx-list" style="max-height: 380px;">
+        <li class="plus">
+            <span>💼 Salary</span>
+            <span class="amount-plus">+₹5,000</span>
+        </li>
+    </ul>
+
+    <hr class="divider">
+
+    <!-- Filter Section -->
+    <h2>🔍 Filter Transactions</h2>
+    <input type="text" id="filterSearch" placeholder="Search by description or category...">
+    <div style="display:flex; gap: 10px; margin-top: 8px;">
+        <button id="btnIncome">💚 Show Income</button>
+        <button id="btnExpense">❤️ Show Expenses</button>
+        <button id="btnAll">🔄 Show All</button>
+    </div>
+</div>
+
+<!-- ✅ jsPDF Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="transactions.js"></script>
+</body>
+</html>
