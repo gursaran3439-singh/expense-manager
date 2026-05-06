@@ -1,128 +1,125 @@
-// ── SAME STORAGE KEY (COMMON) ───────────────────────────────
-const STORAGE_KEY = 'transactions';
+// ── DOM ELEMENTS ──────────────────────────────────────────────
+const fullnameEl = document.getElementById('fullname');
+const emailEl = document.getElementById('email');
+const passwordEl = document.getElementById('password');
+const confirmEl = document.getElementById('confirm');
+const currencyEl = document.getElementById('currency');
+const incomeEl = document.getElementById('income');
+const submitBtn = document.querySelector('button');
 
-// ── Load Data ───────────────────────────────────────────────
-let transactions = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
-  { id: 1, description: "Salary",   amount: 5000,  category: "Income", date: "01 Apr 2026", type: "income"  },
-  { id: 2, description: "Food",     amount: -500,  category: "Food",   date: "02 Apr 2026", type: "expense" },
-  { id: 3, description: "Shopping", amount: -1200, category: "Shopping",date: "03 Apr 2026", type: "expense" }
-];
+const USER_KEY = 'expenseManagerUser';
 
-let nextId = transactions.length + 1;
-
-// ── Save ────────────────────────────────────────────────────
-function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+// ── VALIDATION ────────────────────────────────────────────────
+function validateEmail(email) {
+  return email.includes('@') && email.includes('.');
 }
 
-// ── DOM ─────────────────────────────────────────────────────
-const inputs    = document.querySelectorAll('input');
-const descInput = inputs[0];
-const amtInput  = inputs[1];
-const addBtn    = document.querySelector('button');
-const txList    = document.querySelector('.tx-list');
-
-// ── Format ──────────────────────────────────────────────────
-function formatAmount(amount, symbol = '₹') {
-  return symbol + Math.abs(amount).toLocaleString('en-IN');
+function validatePassword(pw) {
+  return pw.length >= 6;
 }
 
-// ── Summary ─────────────────────────────────────────────────
-function calcSummary(txArray) {
-  const income  = txArray.filter(t => t.amount > 0)
-                         .reduce((acc, t) => acc + t.amount, 0);
+function showError(inputEl, message) {
+  const existing = inputEl.parentElement.querySelector('.field-error');
+  if (existing) existing.remove();
 
-  const expense = txArray.filter(t => t.amount < 0)
-                         .reduce((acc, t) => acc + Math.abs(t.amount), 0);
-
-  return { income, expense, balance: income - expense };
+  const err = document.createElement('p');
+  err.className = 'field-error animate-fade-in';
+  err.textContent = '⚠️ ' + message;
+  err.style.cssText = 'color:#ff4d4d;font-size:12px;margin-top:4px;';
+  inputEl.parentElement.appendChild(err);
+  inputEl.style.borderColor = '#ff4d4d';
 }
 
-// ── Update UI ───────────────────────────────────────────────
-function updateSummaryBoxes() {
-  const { income, expense, balance } = calcSummary(transactions);
-  const boxes = document.querySelectorAll('.summary .box p');
-
-  boxes[0].textContent = formatAmount(income);
-  boxes[1].textContent = formatAmount(expense);
-  boxes[2].textContent = formatAmount(balance);
+function clearError(inputEl) {
+  const existing = inputEl.parentElement.querySelector('.field-error');
+  if (existing) existing.remove();
+  inputEl.style.borderColor = '';
 }
 
-// ── Render ──────────────────────────────────────────────────
-function renderTransactions() {
-  txList.innerHTML = '';
+// ── LIVE VALIDATION ───────────────────────────────────────────
+fullnameEl.addEventListener('blur', () => {
+  fullnameEl.value.trim().length >= 2 ? clearError(fullnameEl) : showError(fullnameEl, 'Name must be at least 2 characters.');
+});
 
-  transactions.slice(0, 5).forEach((tx, index) => {
-    const li = document.createElement('li');
-    const isIncome = tx.amount > 0;
+emailEl.addEventListener('blur', () => {
+  validateEmail(emailEl.value.trim()) ? clearError(emailEl) : showError(emailEl, 'Enter a valid email address.');
+});
 
-    li.className = isIncome ? 'plus' : 'minus';
+passwordEl.addEventListener('blur', () => {
+  validatePassword(passwordEl.value) ? clearError(passwordEl) : showError(passwordEl, 'Password must be at least 6 characters.');
+});
 
-    const desc = document.createElement('span');
-    desc.textContent = tx.description;
+confirmEl.addEventListener('blur', () => {
+  confirmEl.value === passwordEl.value ? clearError(confirmEl) : showError(confirmEl, 'Passwords do not match.');
+});
 
-    const amt = document.createElement('span');
-    amt.className = isIncome ? 'amount-plus' : 'amount-minus';
-    amt.textContent = (isIncome ? '+' : '−') + formatAmount(tx.amount);
+passwordEl.addEventListener('input', () => {
+  let strength = 'Weak 🔴';
+  const len = passwordEl.value.length;
 
-    const delBtn = document.createElement('button');
-    delBtn.textContent = '❌';
+  if (len === 0) strength = '';
+  else if (len >= 10) strength = 'Strong 🟢';
+  else if (len >= 6) strength = 'Medium 🟡';
 
-    delBtn.onclick = () => {
-      transactions.splice(index, 1);
-      saveData();
-      renderTransactions();
-      updateSummaryBoxes();
-    };
-
-    li.append(desc, amt, delBtn);
-    txList.appendChild(li);
-  });
-}
-
-// ── Add Transaction ─────────────────────────────────────────
-addBtn.addEventListener('click', () => {
-  const desc = descInput.value.trim();
-  const amount = parseFloat(amtInput.value);
-
-  if (!desc || isNaN(amount) || amount === 0) {
-    alert('Enter valid data');
-    return;
+  let indicator = passwordEl.parentElement.querySelector('.pw-strength');
+  if (!indicator) {
+    indicator = document.createElement('p');
+    indicator.className = 'pw-strength';
+    indicator.style.cssText = 'font-size:12px;margin-top:4px;';
+    passwordEl.parentElement.appendChild(indicator);
   }
 
-  const today = new Date().toLocaleDateString('en-IN', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric'
-  });
-
-  transactions.unshift({
-    id: nextId++,
-    description: desc,
-    amount: amount,
-    category: amount > 0 ? "Income" : "General",
-    date: today,
-    type: amount > 0 ? 'income' : 'expense'
-  });
-
-  saveData();
-  renderTransactions();
-  updateSummaryBoxes();
-
-  descInput.value = '';
-  amtInput.value = '';
+  indicator.textContent = strength ? 'Strength: ' + strength : '';
 });
 
-// ── Enter Key ───────────────────────────────────────────────
-amtInput.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') addBtn.click();
+// ── SUBMIT ────────────────────────────────────────────────────
+submitBtn.addEventListener('click', () => {
+  let valid = true;
+
+  if (fullnameEl.value.trim().length < 2) { showError(fullnameEl, 'Name must be at least 2 characters.'); valid = false; } else { clearError(fullnameEl); }
+  if (!validateEmail(emailEl.value.trim())) { showError(emailEl, 'Enter a valid email address.'); valid = false; } else { clearError(emailEl); }
+  if (!validatePassword(passwordEl.value)) { showError(passwordEl, 'Password must be at least 6 characters.'); valid = false; } else { clearError(passwordEl); }
+  if (confirmEl.value !== passwordEl.value) { showError(confirmEl, 'Passwords do not match.'); valid = false; } else { clearError(confirmEl); }
+
+  const incomeVal = incomeEl.value;
+  if (incomeVal !== '' && (isNaN(parseFloat(incomeVal)) || parseFloat(incomeVal) < 0)) {
+    showError(incomeEl, 'Enter a valid positive income.');
+    valid = false;
+  } else { clearError(incomeEl); }
+
+  if (!valid) return;
+
+  // Save User Info
+  const userData = {
+    name: fullnameEl.value.trim(),
+    email: emailEl.value.trim(),
+    currency: currencyEl.value.trim(),
+    income: parseFloat(incomeVal) || 0
+  };
+  localStorage.setItem(USER_KEY, JSON.stringify(userData));
+
+  // Add Initial Income to Transactions (Bug Fixed)
+  const incomeAmount = parseFloat(incomeVal) || 0;
+  if (incomeAmount > 0) {
+    const transactions = getTransactions();
+    const maxId = transactions.length > 0 ? Math.max(...transactions.map(t => t.id)) : 0;
+    
+    transactions.unshift({
+      id: maxId + 1,
+      description: 'Initial Balance / Salary',
+      amount: incomeAmount,
+      category: 'Income',
+      date: getFormattedDate(),
+      type: 'income'
+    });
+    saveTransactions(transactions);
+  }
+
+  submitBtn.textContent = '✅ Account Created!';
+  submitBtn.style.background = 'linear-gradient(45deg, #00ffcc, #00c853)';
+  submitBtn.disabled = true;
+
+  setTimeout(() => {
+    window.location.href = 'transactions.html';
+  }, 1500);
 });
-
-// ── INIT ────────────────────────────────────────────────────
-renderTransactions();
-updateSummaryBoxes();
-
-// Save initial if empty
-if (!localStorage.getItem(STORAGE_KEY)) {
-  saveData();
-}

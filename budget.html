@@ -12,12 +12,12 @@
 <nav class="navbar">
     <a href="index.html" class="nav-brand">💰 Expense Manager</a>
     <ul class="nav-links">
-        <li><a href="index.html"        class="nav-link">🏠 Home</a></li>
         <li><a href="transactions.html" class="nav-link">📋 Transactions</a></li>
         <li><a href="insights.html"     class="nav-link">📊 Insights</a></li>
         <li><a href="budget.html"       class="nav-link active">💼 Budget</a></li>
         <li><a href="calendar.html"     class="nav-link">📅 Calendar</a></li>
-        <li><a href="signup.html"       class="nav-link">🔐 Sign Up</a></li>
+        <li><a href="index.html"        class="nav-link">🔐 Sign Up</a></li>
+        <li><a href="login.html"        class="nav-link">🔑 Log In</a></li>
     </ul>
 </nav>
 
@@ -65,83 +65,12 @@
         <p style="font-size:13px; color:#ff4d4d; margin-top:6px;">⚠️ Over budget by ₹849</p>
     </div>
 
-    <button>💾 Save Budget</button>
+    <button id="deleteBudgetBtn" style="background: rgba(255, 77, 77, 0.2); color: #ff4d4d; border: 1px solid #ff4d4d; margin-bottom: 10px;">🗑️ Delete Budget</button>
+    <button id="saveBudgetBtn">💾 Save Budget</button>
 
     <hr class="divider">
 
-    <!-- Category Budgets -->
-    <h2>📂 Category Budgets</h2>
-    <p class="section-sub">Set individual limits per spending category</p>
 
-    <div class="budget-list">
-
-        <div class="budget-item">
-            <div class="budget-item-header">
-                <span>🏠 Household (Rent + Bills)</span>
-                <span>₹8,650 / ₹9,000</span>
-            </div>
-            <div class="progress">
-                <div class="progress-bar" style="width: 96%; background: linear-gradient(90deg,#2196f3,#00f2fe);"></div>
-            </div>
-            <p style="font-size:12px; color:rgba(255,255,255,0.4); margin-top:6px;">96% used — ₹350 left</p>
-        </div>
-
-        <div class="budget-item">
-            <div class="budget-item-header">
-                <span>🍔 Food</span>
-                <span>₹500 / ₹1,500</span>
-            </div>
-            <div class="progress">
-                <div class="progress-bar" style="width: 33%; background: linear-gradient(90deg,#ff9800,#ffd740);"></div>
-            </div>
-            <p style="font-size:12px; color:rgba(255,255,255,0.4); margin-top:6px;">33% used — ₹1,000 left</p>
-        </div>
-
-        <div class="budget-item">
-            <div class="budget-item-header">
-                <span>🛍️ Shopping</span>
-                <span>₹1,200 / ₹1,000</span>
-            </div>
-            <div class="progress">
-                <div class="progress-bar danger" style="width: 100%;"></div>
-            </div>
-            <p style="font-size:12px; color:#ff4d4d; margin-top:6px;">⚠️ Over limit by ₹200</p>
-        </div>
-
-        <div class="budget-item">
-            <div class="budget-item-header">
-                <span>🎬 Entertainment</span>
-                <span>₹199 / ₹500</span>
-            </div>
-            <div class="progress">
-                <div class="progress-bar" style="width: 40%; background: linear-gradient(90deg,#e91e63,#ff5722);"></div>
-            </div>
-            <p style="font-size:12px; color:rgba(255,255,255,0.4); margin-top:6px;">40% used — ₹301 left</p>
-        </div>
-
-        <div class="budget-item">
-            <div class="budget-item-header">
-                <span>💊 Health</span>
-                <span>₹300 / ₹1,000</span>
-            </div>
-            <div class="progress">
-                <div class="progress-bar" style="width: 30%; background: linear-gradient(90deg,#4caf50,#00ffcc);"></div>
-            </div>
-            <p style="font-size:12px; color:rgba(255,255,255,0.4); margin-top:6px;">30% used — ₹700 left</p>
-        </div>
-
-    </div>
-
-    <hr class="divider">
-
-    <!-- Add Category Budget -->
-    <h2>➕ Add Category Budget</h2>
-    <p class="section-sub">Track a new spending category</p>
-    <input type="text"   placeholder="Category Name (e.g. Travel)">
-    <input type="number" placeholder="Budget Limit (₹)">
-    <button>➕ Add Category Budget</button>
-
-    <hr class="divider">
 
     <!-- Savings Goal -->
     <h2>🏆 Savings Goal</h2>
@@ -161,10 +90,11 @@
         <p style="font-size:13px; color:rgba(255,255,255,0.45); margin-top:6px;">25% achieved — ₹15,000 remaining</p>
     </div>
 
-    <button>💾 Save Goal</button>
+    <button id="saveGoalBtn">💾 Save Goal</button>
 
 </div>
 
+<script src="shared.js"></script>
 <script src="budget.js"></script>
 </body>
 </html>

@@ -12,12 +12,12 @@
 <nav class="navbar">
     <a href="index.html" class="nav-brand">💰 Expense Manager</a>
     <ul class="nav-links">
-        <li><a href="index.html"        class="nav-link">🏠 Home</a></li>
         <li><a href="transactions.html" class="nav-link active">📋 Transactions</a></li>
         <li><a href="insights.html"     class="nav-link">📊 Insights</a></li>
         <li><a href="budget.html"       class="nav-link">💼 Budget</a></li>
         <li><a href="calendar.html"     class="nav-link">📅 Calendar</a></li>
-        <li><a href="signup.html"       class="nav-link">🔐 Sign Up</a></li>
+        <li><a href="index.html"        class="nav-link">🔐 Sign Up</a></li>
+        <li><a href="login.html"        class="nav-link">🔑 Log In</a></li>
     </ul>
 </nav>
 
@@ -44,13 +44,36 @@
 
     <hr class="divider">
 
-    <!-- Add Transaction Form -->
-    <h2>➕ Add New Transaction</h2>
-    <input type="text"   placeholder="Description (e.g. Electricity Bill)">
-    <input type="number" placeholder="Amount (₹)">
-    <input type="text"   placeholder="Category (e.g. Food, Health, Shopping)">
-    <input type="text"   placeholder="Date (e.g. 30 March 2026)">
-    <button>➕ Add Transaction</button>
+    <!-- Add Transaction Split Form -->
+    <div class="add-tx-split">
+        <div class="add-box box-income">
+            <h3>💚 Add Income</h3>
+            <input type="text" id="incDesc" placeholder="e.g. Salary">
+            <input type="number" id="incAmt" placeholder="Amount (₹)">
+            <select id="incCat" style="width:100%; padding:14px; margin-bottom:14px; border-radius:12px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); color:#fff; font-size:14px; outline:none; transition:0.3s; cursor:pointer;">
+                <option value="Salary" style="color: black;">Salary</option>
+                <option value="Fixed Deposit" style="color: black;">Fixed Deposit</option>
+                <option value="Farming" style="color: black;">Farming</option>
+                <option value="Mutual Fund" style="color: black;">Mutual Fund</option>
+            </select>
+            <button id="addIncBtn" class="btn-inc">➕ Add Income</button>
+        </div>
+        <div class="add-box box-expense">
+            <h3>❤️ Add Expense</h3>
+            <input type="text" id="expDesc" placeholder="e.g. Food">
+            <input type="number" id="expAmt" placeholder="Amount (₹)">
+            <select id="expCat" style="width:100%; padding:14px; margin-bottom:14px; border-radius:12px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); color:#fff; font-size:14px; outline:none; transition:0.3s; cursor:pointer;">
+                <option value="Rent" style="color: black;">Rent</option>
+                <option value="Shopping" style="color: black;">Shopping</option>
+                <option value="Electricity" style="color: black;">Electricity</option>
+                <option value="Food" style="color: black;">Food</option>
+                <option value="Entertainment" style="color: black;">Entertainment</option>
+                <option value="Health" style="color: black;">Health</option>
+                <option value="Household" style="color: black;">Household</option>
+            </select>
+            <button id="addExpBtn" class="btn-exp">➖ Add Expense</button>
+        </div>
+    </div>
 
     <hr class="divider">
 
@@ -82,9 +105,20 @@
     </div>
 </div>
 
+<!-- ── Budget Exceeded Popup ── -->
+<div class="popup-overlay" id="budgetPopup" style="display: none; z-index: 9999;">
+    <div class="popup-box" style="border-color: rgba(255,77,77,0.5); box-shadow: 0 0 60px rgba(255,77,77,0.2);">
+        <div class="popup-icon">⚠️</div>
+        <h2 style="color: #ff4d4d;">Budget Exceeded!</h2>
+        <p id="budgetPopupMessage" style="font-size: 15px;"></p>
+        <button class="popup-close" onclick="document.getElementById('budgetPopup').style.display='none'">Okay, I Understand</button>
+    </div>
+</div>
+
 <!-- ✅ jsPDF Library -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
+<script src="shared.js"></script>
 <script src="transactions.js"></script>
 </body>
 </html>
